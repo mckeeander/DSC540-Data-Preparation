@@ -152,8 +152,6 @@ function render(html, crumb = "") {
 function drawHome() {
   render(`
     <h1>DSC540 – Data Preparation</h1>
-    <p class="lead">My notebooks for the course. Open one and press <b>✎ review</b> to edit cells or leave notes,
-      then copy them all from the review page and paste them to Claude.</p>
     <div class="nb-list">${notebooks.map((n) => {
       const c = Store.count(n.path);
       const pend = c.edits + c.notes ? `<span class="badge">${[c.edits && plural(c.edits, "edit"), c.notes && plural(c.notes, "note")].filter(Boolean).join(" · ")}</span>` : "";
