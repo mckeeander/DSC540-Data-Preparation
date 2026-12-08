@@ -20,7 +20,7 @@ week01-02/        # one consolidated notebook per assignment
 
 `index.html` + `site/` is a GitHub Pages site that shows each notebook, read straight from the `.ipynb` on `main`, so it's always current. Press **✎ review** to edit a cell's text directly or leave a note on it; everything is kept in the browser. The review page copies it all as one message to paste to Claude, who applies the edits to the notebook. Once an edit is in the notebook, it clears itself on the site.
 
-To add a notebook, add an entry to `site/notebooks.json`.
+To add a notebook, add an entry to `site/notebooks.json`. When `site/app.js` or `site/style.css` changes, bump the `?v=` number on both in `index.html`, so open pages pick up the new version.
 
 ## Data sources
 

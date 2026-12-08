@@ -380,6 +380,29 @@ function selectExport() {
   const s = getSelection(); s.removeAllRanges(); s.addRange(r);
 }
 
+/* ------------------------------------------------------------ refresh */
+// Reload with a fresh ?v= so the browser can't serve a stale copy, staying on the same page.
+// The notebook itself is always re-fetched on load, so this picks up a new round of edits.
+$("#refreshBtn").addEventListener("click", () => {
+  $("#refreshBtn").classList.add("spin");
+  setTimeout(() => location.replace(location.pathname + "?v=" + Date.now() + location.hash), 250);
+});
+
+// Browsers may keep app.js and style.css for up to 10 minutes after an update. index.html names them
+// with ?v=N (bump N whenever either changes), so ask for a fresh index.html and compare: if it names
+// a newer script than the one running, reload once to get it.
+async function checkForUpdate() {
+  try {
+    const mine = document.querySelector('script[src*="site/app.js"]')?.src.match(/v=(\w+)/)?.[1];
+    const page = await (await fetch("index.html", { cache: "no-cache" })).text();
+    const latest = page.match(/site\/app\.js\?v=(\w+)/)?.[1];
+    if (!mine || !latest || mine === latest) return;
+    if (sessionStorage.getItem("dsc540-reloaded-for") === latest) return;   // already tried: don't loop
+    sessionStorage.setItem("dsc540-reloaded-for", latest);
+    location.replace(location.pathname + "?v=" + Date.now() + location.hash);
+  } catch { /* offline: keep what we have */ }
+}
+
 /* ------------------------------------------------------------ events & routing */
 document.addEventListener("click", (ev) => {
   const t = ev.target;
@@ -427,6 +450,7 @@ async function start() {
   updatePending();
   addEventListener("hashchange", route);
   route();
+  checkForUpdate();
 }
 
 start();
