@@ -35,12 +35,12 @@ function plural(n, word) { return `${n} ${word}${n === 1 ? "" : "s"}`; }
 
 function updatePending() {
   const t = Store.total();
-  const link = $("#pendingLink");
-  const parts = [];
-  if (t.edits) parts.push(plural(t.edits, "edit"));
-  if (t.notes) parts.push(plural(t.notes, "note"));
-  link.hidden = !parts.length;
-  link.textContent = parts.join(" · ") + " → copy";
+  const n = t.edits + t.notes;
+  const btn = $("#notesBtn"), count = $("#notesCount");
+  btn.classList.toggle("has-items", n > 0);
+  count.hidden = !n;
+  count.textContent = n;
+  btn.title = n ? `${plural(t.edits, "edit")} · ${plural(t.notes, "note")}` : "Notes and edits";
 }
 
 function toast(msg) {
@@ -143,9 +143,8 @@ async function lastCommit(path) {
 }
 
 /* ------------------------------------------------------------ pages */
-function render(html, crumb = "") {
+function render(html) {
   $("#app").innerHTML = html;
-  $("#crumb").innerHTML = crumb;
   window.scrollTo(0, 0);
 }
 
@@ -244,7 +243,7 @@ function drawCell(cell, opts = {}) {
 function saveEdit(cell, value) {
   const rec = Store.get(current.meta.path);
   if (value === cell.text) delete rec.edits[cell.id];
-  else rec.edits[cell.id] = { orig: rec.edits[cell.id]?.orig ?? cell.text, text: value };
+  else rec.edits[cell.id] = { id: rec.edits[cell.id]?.id ?? Date.now().toString(36), orig: rec.edits[cell.id]?.orig ?? cell.text, text: value };
   Store.set(current.meta.path, rec);
   const el = cellEl(cell.id);
   el.classList.toggle("is-edited", value !== cell.text);
@@ -328,15 +327,15 @@ async function exportText() {
     edits.forEach(([id, e], i) => {
       const lang = entry?.byId.get(id)?.cell_type === "markdown" ? "markdown" : "python";
       const f = fence(e.text);
-      out += `\n## Edit ${i + 1}: ${where(id)}\n`;
+      out += `\n## Edit ${i + 1} [e:${e.id || "-"}]: ${where(id)}\n`;
       if (e.stale) out += `(The notebook changed in this cell after I edited it. My edit was based on a cell starting: ${firstLine(e.orig)})\n`;
       out += `Replace the whole cell with:\n${f}${lang}\n${e.text}\n${f}\n`;
     });
     rec.notes.forEach((n, i) => {
-      out += `\n## Note ${i + 1}: ${n.cellId ? `${where(n.cellId)}, starting “${n.quote}”` : "whole notebook"}\n${n.text}\n`;
+      out += `\n## Note ${i + 1} [n:${n.id}]: ${n.cellId ? `${where(n.cellId)}, starting “${n.quote}”` : "whole notebook"}\n${n.text}\n`;
     });
   }
-  const head = `DSC540 review: ${plural(total.edits, "edit")}, ${plural(total.notes, "note")}.\nApply edits word for word; they are my own text.\n`;
+  const head = `DSC540 review: ${plural(total.edits, "edit")}, ${plural(total.notes, "note")}.\nApply edits word for word; they are my own text. When done, list the [e:] and [n:] refs in site/applied.json.\n`;
   return head + out;
 }
 
@@ -378,6 +377,30 @@ function selectExport() {
   const r = document.createRange();
   r.selectNodeContents($(".export"));
   const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+/* ------------------------------------------------------------ handled items */
+// After a round, Claude lists the refs of the edits and notes it handled in site/applied.json:
+// { "edits": [ids], "notes": [ids], "before": ISO time }. Those are removed here on load.
+// "before" also clears notes made before that time and edits saved before edits had ids.
+async function clearHandled() {
+  let done;
+  try { done = await (await fetch("site/applied.json", { cache: "no-cache" })).json(); } catch { return; }
+  const edits = new Set(done.edits || []), notes = new Set(done.notes || []);
+  const before = done.before ? Date.parse(done.before) : 0;
+  const madeAt = (id) => parseInt(id, 36);
+  let cleared = 0;
+  for (const meta of notebooks) {
+    const rec = Store.get(meta.path);
+    for (const [cid, e] of Object.entries(rec.edits)) {
+      if ((e.id && edits.has(e.id)) || (!e.id && before)) { delete rec.edits[cid]; cleared++; }
+    }
+    const keep = rec.notes.filter((n) => !(notes.has(n.id) || (before && madeAt(n.id) < before)));
+    cleared += rec.notes.length - keep.length;
+    rec.notes = keep;
+    Store.set(meta.path, rec);
+  }
+  if (cleared) toast(`Cleared ${plural(cleared, "item")} Claude has handled`);
 }
 
 /* ------------------------------------------------------------ refresh */
@@ -447,6 +470,7 @@ async function start() {
     return render(`<p class="bad">Couldn't load the notebook list.</p>`);
   }
   marked.setOptions({ gfm: true });
+  await clearHandled();
   updatePending();
   addEventListener("hashchange", route);
   route();
