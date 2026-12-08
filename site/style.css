@@ -88,7 +88,7 @@ body.reviewing .cell-actions { display: flex; }
 
 .code { margin: 0; padding: .8rem 1rem; overflow-x: auto; font: 13.5px/1.55 var(--mono); white-space: pre; }
 /* On phones, wrap long lines so whole comments are readable without sideways scrolling. */
-@media (max-width: 700px) { .code { white-space: pre-wrap; word-break: break-word; font-size: 13px; } }
+@media (max-width: 700px) { .code, .md pre code { white-space: pre-wrap; word-break: break-word; font-size: 13px; } }
 .t-kw { color: var(--kw); } .t-str { color: var(--str); } .t-num { color: var(--num); }
 .t-bi { color: var(--bi); } .t-fn { color: var(--fn); } .t-com { color: var(--com); font-style: italic; }
 
