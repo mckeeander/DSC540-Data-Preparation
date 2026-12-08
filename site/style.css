@@ -158,3 +158,44 @@ body.reviewing .cell-actions { display: flex; }
   position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--panel2); border: 1px solid var(--accent); border-radius: 999px; padding: .5rem 1rem; font-size: .9rem; z-index: 30;
 }
+
+/* section menu: a round button bottom-left that opens a list of the notebook's sections (after the Deadlock wiki's) */
+.secnav { position: fixed; z-index: 25; left: max(18px, calc((100% - 900px) / 2 + 18px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+.secpill {
+  --sc: var(--accent);
+  width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--panel2); color: var(--sc); border: 1.5px solid var(--sc);
+  box-shadow: 0 6px 20px rgba(0,0,0,.55); transition: border-color .25s ease, color .25s ease, background-color .2s ease;
+}
+.secnav.open .secpill { background: color-mix(in srgb, var(--sc) 18%, var(--panel2)); }
+.secpi { font: 700 12px/1 var(--sans); letter-spacing: -.01em; }
+.secpi.swap { animation: spiin .25s ease-out; }
+@keyframes spiin { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.secmenu {
+  position: absolute; left: 0; bottom: calc(100% + 10px); min-width: 220px; width: max-content; max-width: calc(100vw - 36px); padding: 6px; border-radius: 16px;
+  background: var(--panel2); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0,0,0,.6);
+  display: flex; flex-direction: column; gap: 2px;
+  transform-origin: 18px 100%; opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
+  transition: opacity .16s ease, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s linear .22s;
+}
+.secnav.open .secmenu { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .24s cubic-bezier(.2,.9,.25,1.15), visibility 0s; }
+.secmenu button {
+  position: relative; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-radius: 11px;
+  padding: 8px 12px 8px 8px; font: 14.5px var(--sans); color: var(--text); text-align: left; cursor: pointer;
+  opacity: 0; transform: translateY(6px); transition: opacity .15s ease, transform .2s ease, background-color .15s ease;
+}
+.secnav.open .secmenu button { opacity: 1; transform: none; }
+.secnav.open .secmenu button:nth-child(2) { transition-delay: .03s; }
+.secnav.open .secmenu button:nth-child(3) { transition-delay: .06s; }
+.secnav.open .secmenu button:nth-child(4) { transition-delay: .09s; }
+.secnav.open .secmenu button:nth-child(5) { transition-delay: .12s; }
+.secnav.open .secmenu button:nth-child(n+6) { transition-delay: .15s; }
+.secmenu button.on, .secmenu button:active { background: rgba(255,255,255,.06); }
+.secmenu button.on::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 2px 2px 0; background: var(--sc); }
+.smi {
+  flex: none; width: 34px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  color: var(--sc); background: color-mix(in srgb, var(--sc) 16%, transparent); font: 700 11.5px/1 var(--sans);
+}
+.cell { scroll-margin-top: 72px; }
+@media (prefers-reduced-motion: reduce) { .secmenu, .secmenu button { transition: none !important; } }

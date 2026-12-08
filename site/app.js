@@ -187,6 +187,7 @@ async function drawNotebook(id) {
   document.body.classList.toggle("reviewing", reviewing);
   for (const c of entry.cells) drawCell(c);
   drawPageNotes();
+  SecNav.build(entry.cells);
   lastCommit(meta.path).then((c) => {
     if (c && $("#saved")) $("#saved").textContent = `Last saved ${c.date.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} · “${c.msg}”`;
   });
@@ -456,8 +457,94 @@ document.addEventListener("click", (ev) => {
   }
 });
 
+/* ------------------------------------------------------------ section menu */
+// A round button in the bottom-left corner of a notebook page, after the one on the Deadlock wiki.
+// It shows the section you're in; tapping it opens a menu of the notebook's sections (its ## headings).
+const SEC_COLORS = ["#60a5fa", "#38bdf8", "#4ade80", "#fbbf24", "#f78c6c", "#c792ea", "#ff9cac", "#2dd4bf"];
+const SecNav = {
+  items: [],
+
+  // A short label for the icon tile: "Part 1" -> "P1", "Activity 1.01" -> "1.01", "Environment" -> "Env".
+  short(title) {
+    let m;
+    if ((m = title.match(/^Part\s+(\d+)/i))) return "P" + m[1];
+    if ((m = title.match(/(\d+\.\d+)/))) return m[1];
+    return title.replace(/[^A-Za-z]/g, "").slice(0, 3);
+  },
+
+  build(cells) {
+    this.items = [];
+    for (const c of cells) {
+      if (c.cell_type !== "markdown") continue;
+      const h = c.text.split("\n").find((l) => /^##\s/.test(l));
+      if (h) {
+        const title = h.replace(/^##\s*/, "").trim();
+        this.items.push({ id: c.id, title, color: SEC_COLORS[this.items.length % SEC_COLORS.length] });
+      }
+    }
+    const nav = $("#secnav");
+    nav.hidden = this.items.length < 2;
+    $("#secmenu").innerHTML = this.items.map((it) =>
+      `<button type="button" role="menuitem" data-sec="${esc(it.id)}" style="--sc:${it.color}">
+        <span class="smi">${esc(this.short(it.title))}</span>${esc(it.title)}</button>`).join("");
+    this.open(false);
+    this.mark();
+  },
+
+  hide() { $("#secnav").hidden = true; this.open(false); },
+
+  // The section you're in: the last heading above 40% of the screen's height.
+  current() {
+    let cur = this.items[0];
+    for (const it of this.items) {
+      const el = cellEl(it.id);
+      if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = it;
+    }
+    return cur;
+  },
+
+  mark() {
+    if ($("#secnav").hidden || !this.items.length) return;
+    const cur = this.current();
+    const pill = $("#secpill"), pi = $("#secpi");
+    if (pill._id !== cur.id) {
+      pill._id = cur.id;
+      pill.style.setProperty("--sc", cur.color);
+      pi.textContent = this.short(cur.title);
+      pi.classList.remove("swap"); void pi.offsetWidth; pi.classList.add("swap");
+    }
+    document.querySelectorAll("#secmenu [data-sec]").forEach((b) => b.classList.toggle("on", b.dataset.sec === cur.id));
+  },
+
+  open(on) {
+    if (on) this.mark();
+    $("#secnav").classList.toggle("open", !!on);
+    $("#secpill").setAttribute("aria-expanded", on ? "true" : "false");
+  },
+
+  setup() {
+    $("#secpill").addEventListener("click", (e) => { e.stopPropagation(); this.open(!$("#secnav").classList.contains("open")); });
+    $("#secmenu").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sec]");
+      if (!b) return;
+      e.stopPropagation();
+      this.open(false);
+      cellEl(b.dataset.sec)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.addEventListener("click", (e) => { if ($("#secnav").classList.contains("open") && !e.target.closest("#secnav")) this.open(false); }, true);
+    let queued = false;
+    addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; this.mark(); });
+    }, { passive: true });
+  },
+};
+SecNav.setup();
+
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
+  if (!h.startsWith("nb/")) SecNav.hide();
   if (h.startsWith("nb/")) return drawNotebook(decodeURIComponent(h.slice(3)));
   if (h === "review") return drawReview();
   return drawHome();
