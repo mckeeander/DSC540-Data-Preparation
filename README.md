@@ -16,6 +16,12 @@ week01-02/        # one consolidated notebook per assignment
 |---|---|---|---|
 | 1–2 | `week01-02/DSC540_Week01-02_Assignment.ipynb` | Python list basics, Matplotlib line chart (world population), Data Wrangling Workshop Activities 1.01, 1.02, 2.01, 2.02 | Sun of Week 2, 11:59 p.m. CT |
 
+## Review site
+
+`index.html` + `site/` is a GitHub Pages site that shows each notebook, read straight from the `.ipynb` on `main`, so it's always current. Press **✎ review** to edit a cell's text directly or leave a note on it; everything is kept in the browser. The review page copies it all as one message to paste to Claude, who applies the edits to the notebook. Once an edit is in the notebook, it clears itself on the site.
+
+To add a notebook, add an entry to `site/notebooks.json`.
+
 ## Data sources
 
 - `world-population.xlsm` – Bellevue course files (Weeks 1–2)
