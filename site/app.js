@@ -486,7 +486,7 @@ const SecNav = {
     nav.hidden = this.items.length < 2;
     $("#secmenu").innerHTML = this.items.map((it) =>
       `<button type="button" role="menuitem" data-sec="${esc(it.id)}" style="--sc:${it.color}">
-        <span class="smi">${esc(this.short(it.title))}</span>${esc(it.title)}</button>`).join("");
+        <span class="smi">${esc(this.short(it.title))}</span>${esc(it.title.replace(/\s+[–-]\s+.*$/, ""))}</button>`).join("");
     this.open(false);
     this.mark();
   },
@@ -518,6 +518,8 @@ const SecNav = {
 
   open(on) {
     if (on) this.mark();
+    $("#secshade").classList.toggle("on", !!on);
+    document.body.classList.toggle("menu-open", !!on);
     $("#secnav").classList.toggle("open", !!on);
     $("#secpill").setAttribute("aria-expanded", on ? "true" : "false");
   },
@@ -532,6 +534,12 @@ const SecNav = {
       cellEl(b.dataset.sec)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     document.addEventListener("click", (e) => { if ($("#secnav").classList.contains("open") && !e.target.closest("#secnav")) this.open(false); }, true);
+    // iPhone Safari ignores overflow: hidden on the page, so also block swipes on the menu and the dimmed page
+    const noScroll = (e) => { if ($("#secnav").classList.contains("open")) e.preventDefault(); };
+    $("#secshade").addEventListener("touchmove", noScroll, { passive: false });
+    $("#secnav").addEventListener("touchmove", noScroll, { passive: false });
+    $("#secshade").addEventListener("wheel", noScroll, { passive: false });
+    $("#secnav").addEventListener("wheel", noScroll, { passive: false });
     let queued = false;
     addEventListener("scroll", () => {
       if (queued) return;

@@ -163,7 +163,7 @@ body.reviewing .cell-actions { display: flex; }
 .secnav { position: fixed; z-index: 25; left: max(18px, calc((100% - 900px) / 2 + 18px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
 .secpill {
   --sc: var(--accent);
-  width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer;
+  width: 46px; height: 46px; border-radius: 13px; padding: 0; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   background: var(--panel2); color: var(--sc); border: 1.5px solid var(--sc);
   box-shadow: 0 6px 20px rgba(0,0,0,.55); transition: border-color .25s ease, color .25s ease, background-color .2s ease;
@@ -173,7 +173,7 @@ body.reviewing .cell-actions { display: flex; }
 .secpi.swap { animation: spiin .25s ease-out; }
 @keyframes spiin { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 .secmenu {
-  position: absolute; left: 0; bottom: calc(100% + 10px); min-width: 220px; width: max-content; max-width: calc(100vw - 36px); padding: 6px; border-radius: 16px;
+  position: absolute; left: 0; bottom: calc(100% + 10px); min-width: 190px; width: max-content; max-width: min(260px, calc(100vw - 36px)); padding: 6px; border-radius: 16px;
   background: var(--panel2); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0,0,0,.6);
   display: flex; flex-direction: column; gap: 2px;
   transform-origin: 18px 100%; opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92);
@@ -199,3 +199,11 @@ body.reviewing .cell-actions { display: flex; }
 }
 .cell { scroll-margin-top: 72px; }
 @media (prefers-reduced-motion: reduce) { .secmenu, .secmenu button { transition: none !important; } }
+
+/* While the menu is open: dim the page behind it and stop it from scrolling */
+.secshade {
+  position: fixed; inset: 0; z-index: 24; background: rgba(0, 0, 0, .45);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.secshade.on { opacity: 1; pointer-events: auto; }
+body.menu-open { overflow: hidden; overscroll-behavior: none; }
