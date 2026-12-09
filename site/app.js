@@ -336,7 +336,7 @@ async function exportText() {
       out += `\n## Note ${i + 1} [n:${n.id}]: ${n.cellId ? `${where(n.cellId)}, starting “${n.quote}”` : "whole notebook"}\n${n.text}\n`;
     });
   }
-  const head = `DSC540 review: ${plural(total.edits, "edit")}, ${plural(total.notes, "note")}.\nApply edits word for word; they are my own text. When done, list the [e:] and [n:] refs in site/applied.json.\n`;
+  const head = `DSC540 review: ${plural(total.edits, "edit")}, ${plural(total.notes, "note")}.\nWhen done, list the [e:] and [n:] refs in site/applied.json.\n`;
   return head + out;
 }
 
