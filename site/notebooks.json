@@ -5,5 +5,12 @@
     "path": "week01-02/DSC540_Week01-02_Assignment.ipynb",
     "covers": "Python list basics, Matplotlib line chart, Activities 1.01, 1.02, 2.01, 2.02",
     "due": "Sun of Week 2, 11:59 p.m. CT"
+  },
+  {
+    "id": "week03-04",
+    "title": "Weeks 3 & 4 Assignment",
+    "path": "week03-04/DSC540_Week03-04_Assignment.ipynb",
+    "covers": "Activities 3.01, 4.01, Series arithmetic",
+    "due": "Sun of Week 4, 11:59 p.m. CT"
   }
 ]

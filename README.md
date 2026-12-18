@@ -8,6 +8,7 @@ Coursework for DSC540 (Data Preparation), MS in Data Science, Bellevue Universit
 data/
   raw/            # original data files, never edited in place
 week01-02/        # one consolidated notebook per assignment
+week03-04/
 ```
 
 ## Assignments
@@ -15,6 +16,7 @@ week01-02/        # one consolidated notebook per assignment
 | Weeks | Notebook | Covers | Due |
 |---|---|---|---|
 | 1–2 | `week01-02/DSC540_Week01-02_Assignment.ipynb` | Python list basics, Matplotlib line chart (world population), Data Wrangling Workshop Activities 1.01, 1.02, 2.01, 2.02 | Sun of Week 2, 11:59 p.m. CT |
+| 3–4 | `week03-04/DSC540_Week03-04_Assignment.ipynb` | Data Wrangling Workshop Activities 3.01, 4.01, pandas Series arithmetic | Sun of Week 4, 11:59 p.m. CT |
 
 ## Review site
 
@@ -25,7 +27,7 @@ To add a notebook, add an entry to `site/notebooks.json`. When `site/app.js` or 
 ## Data sources
 
 - `world-population.xlsm` – Bellevue course files (Weeks 1–2)
-- `pride-and-prejudice-ch01.txt`, `sales_record.csv` – [PacktWorkshops/The-Data-Wrangling-Workshop](https://github.com/PacktWorkshops/The-Data-Wrangling-Workshop)
+- `pride-and-prejudice-ch01.txt`, `sales_record.csv`, `Boston_housing.csv`, `adult_income_data.csv`, `adult_income_names.txt` – [PacktWorkshops/The-Data-Wrangling-Workshop](https://github.com/PacktWorkshops/The-Data-Wrangling-Workshop)
 
 ## Environment
 
