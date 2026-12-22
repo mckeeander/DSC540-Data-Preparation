@@ -7,8 +7,10 @@ Coursework for DSC540 (Data Preparation), MS in Data Science, Bellevue Universit
 ```
 data/
   raw/            # original data files, never edited in place
+  interim/        # smaller extracts of large files
 week01-02/        # one consolidated notebook per assignment
 week03-04/
+term-project/     # run by GitHub Actions, see below
 ```
 
 ## Assignments
@@ -24,8 +26,13 @@ week03-04/
 
 To add a notebook, add an entry to `site/notebooks.json`. When `site/app.js` or `site/style.css` changes, bump the `?v=` number on both in `index.html`, so open pages pick up the new version.
 
+## Term project notebooks
+
+When a notebook in `term-project/` changes on `main`, GitHub Actions runs it and saves the results back to the repo. The Census API key is a repository secret named `CENSUS_API_KEY`.
+
 ## Data sources
 
+- `bls_data_scientists_may2025.csv` – data scientist rows (15-2051) from the BLS [May 2025 OEWS metro file](https://www.bls.gov/oes/tables.htm), values unchanged
 - `world-population.xlsm` – Bellevue course files (Weeks 1–2)
 - `pride-and-prejudice-ch01.txt`, `sales_record.csv`, `Boston_housing.csv`, `adult_income_data.csv`, `adult_income_names.txt` – [PacktWorkshops/The-Data-Wrangling-Workshop](https://github.com/PacktWorkshops/The-Data-Wrangling-Workshop)
 

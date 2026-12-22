@@ -1,0 +1,50 @@
+name: Run term project notebooks
+
+# Runs when a term project notebook changes on main, or from the Actions tab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["term-project/**.ipynb"]
+
+permissions:
+  contents: write   # save the finished notebook
+  pages: write      # refresh the review site
+
+concurrency: run-term-project
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pandas requests nbconvert ipykernel openpyxl matplotlib
+      - name: Run the notebooks
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          if [ -z "$CENSUS_API_KEY" ]; then
+            echo "::error::Add a repository secret named CENSUS_API_KEY first"
+            exit 1
+          fi
+          jupyter nbconvert --to notebook --execute --inplace term-project/*.ipynb
+          # Never save a notebook that contains the key
+          if grep -qF -- "$CENSUS_API_KEY" term-project/*.ipynb; then
+            echo "::error::The key showed up in a notebook, so nothing was saved"
+            exit 1
+          fi
+      - name: Save the results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add term-project
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Run term project notebooks"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Results saved, but the site was not refreshed"

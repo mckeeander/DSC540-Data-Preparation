@@ -12,5 +12,12 @@
     "path": "week03-04/DSC540_Week03-04_Assignment.ipynb",
     "covers": "Activities 3.01, 4.01, Series arithmetic",
     "due": "Sun of Week 4, 11:59 p.m. CT"
+  },
+  {
+    "id": "census-check",
+    "title": "Term Project: Census API Check",
+    "path": "term-project/census_check.ipynb",
+    "covers": "Census rent and income by metro, matched to BLS metro codes",
+    "due": "before Milestone 1 (test only, not submitted)"
   }
 ]
