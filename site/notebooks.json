@@ -19,5 +19,12 @@
     "path": "term-project/census_check.ipynb",
     "covers": "Census rent and income by metro, matched to BLS metro codes",
     "due": "before Milestone 1 (test only, not submitted)"
+  },
+  {
+    "id": "metro-name-match",
+    "title": "Term Project: Metro Name Match",
+    "path": "term-project/metro_name_match.ipynb",
+    "covers": "BLS metros matched to Wikipedia by exact state, then fuzzy metro name",
+    "due": "before Milestone 1 (test only, not submitted)"
   }
 ]
