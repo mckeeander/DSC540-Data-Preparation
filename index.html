@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DSC540 notebooks</title>
-<meta name="description" content="DSC540 Data Preparation notebooks, with a review mode for editing cells and leaving notes.">
+<meta name="description" content="DSC540 Data Preparation notebooks. Tap a cell to edit it or leave a note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site/style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/style.css?v=8">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#/">DSC540</a>
-  <a class="icon" id="notesBtn" href="#/review" title="Notes and edits" aria-label="Notes and edits"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg><span class="count" id="notesCount" hidden></span></a>
-  <button class="icon" id="refreshBtn" type="button" title="Refresh" aria-label="Refresh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></button>
+<header class="phonehead">
+  <a href="#/">DSC540</a>
+  <button class="changes" id="phoneChanges" type="button" data-open="changes" hidden></button>
+  <button type="button" data-open="refresh">Refresh</button>
 </header>
-<main id="app"><p class="muted">Loading…</p></main>
-<div class="secshade" id="secshade"></div>
-<div class="secnav" id="secnav" hidden>
-  <div class="secmenu" id="secmenu" role="menu"></div>
-  <button class="secpill" id="secpill" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Sections"><span class="secpi" id="secpi"></span></button>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Notebooks and sections"></nav>
+  <main id="app"><p class="muted">Loading…</p></main>
 </div>
-<div class="toast" id="toast" hidden></div>
+<div class="bar" id="bar" hidden></div>
+<div class="shade" id="shade" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Sections or changes" tabindex="-1" hidden></aside>
+<div class="toast" id="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="site/app.js?v=7"></script>
+<script src="site/app.js?v=8"></script>
 </body>
 </html>

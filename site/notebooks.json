@@ -1,37 +1,100 @@
 [
   {
     "id": "week01-02",
-    "title": "Weeks 1 & 2 Assignment",
+    "title": "Weeks 1 & 2",
     "path": "week01-02/DSC540_Week01-02_Assignment.ipynb",
     "covers": "Python list basics, Matplotlib line chart, Activities 1.01, 1.02, 2.01, 2.02",
-    "due": "Sun of Week 2, 11:59 p.m. CT"
+    "due": "Sun of Week 2, 11:59 p.m. CT",
+    "group": "Assignments"
   },
   {
     "id": "week03-04",
-    "title": "Weeks 3 & 4 Assignment",
+    "title": "Weeks 3 & 4",
     "path": "week03-04/DSC540_Week03-04_Assignment.ipynb",
     "covers": "Activities 3.01, 4.01, Series arithmetic",
-    "due": "Sun of Week 4, 11:59 p.m. CT"
+    "due": "Sun of Week 4, 11:59 p.m. CT",
+    "group": "Assignments"
   },
   {
-    "id": "census-check",
-    "title": "Term Project: Census API Check",
-    "path": "term-project/census_check.ipynb",
-    "covers": "Census rent and income by metro, matched to BLS metro codes",
-    "due": "before Milestone 1 (test only, not submitted)"
+    "id": "week05-06",
+    "title": "Weeks 5 & 6",
+    "path": "week05-06/DSC540_Week05-06_Assignment.ipynb",
+    "covers": "Not started",
+    "due": "",
+    "group": "Assignments"
   },
   {
-    "id": "metro-name-match",
-    "title": "Term Project: Metro Name Match",
-    "path": "term-project/metro_name_match.ipynb",
-    "covers": "BLS metros matched to Wikipedia by exact state, then fuzzy metro name",
-    "due": "before Milestone 1 (test only, not submitted)"
+    "id": "week07-08",
+    "title": "Weeks 7 & 8",
+    "path": "week07-08/DSC540_Week07-08_Assignment.ipynb",
+    "covers": "Not started",
+    "due": "",
+    "group": "Assignments"
+  },
+  {
+    "id": "week09-10",
+    "title": "Weeks 9 & 10",
+    "path": "week09-10/DSC540_Week09-10_Assignment.ipynb",
+    "covers": "Not started",
+    "due": "",
+    "group": "Assignments"
+  },
+  {
+    "id": "week11-12",
+    "title": "Weeks 11 & 12",
+    "path": "week11-12/DSC540_Week11-12_Assignment.ipynb",
+    "covers": "Not started",
+    "due": "",
+    "group": "Assignments"
   },
   {
     "id": "milestone-2",
-    "title": "Term Project: Milestone 2",
+    "title": "Milestone 2",
     "path": "term-project/DSC540_Milestone2.ipynb",
     "covers": "Cleaning the BLS flat file: 11 steps, ethics paragraph, 282 metros",
-    "due": "date is on Blackboard"
+    "due": "",
+    "group": "Term project"
+  },
+  {
+    "id": "milestone-3",
+    "title": "Milestone 3",
+    "path": "term-project/DSC540_Milestone3.ipynb",
+    "covers": "Cleaning/Formatting Website Data. Not started",
+    "due": "",
+    "group": "Term project"
+  },
+  {
+    "id": "milestone-4",
+    "title": "Milestone 4",
+    "path": "term-project/DSC540_Milestone4.ipynb",
+    "covers": "Connecting to an API. Not started",
+    "due": "",
+    "group": "Term project"
+  },
+  {
+    "id": "milestone-5",
+    "title": "Milestone 5",
+    "path": "term-project/DSC540_Milestone5.ipynb",
+    "covers": "Merging the Data and Visualizing It. Not started",
+    "due": "",
+    "group": "Term project"
+  },
+  {
+    "id": "census-check",
+    "title": "Census API check",
+    "path": "term-project/census_check.ipynb",
+    "covers": "Census rent and income by metro, matched to BLS metro codes",
+    "due": null,
+    "group": "Term project",
+    "sub": "Tests, not submitted"
+  },
+  {
+    "id": "metro-name-match",
+    "title": "Metro name match",
+    "path": "term-project/metro_name_match.ipynb",
+    "covers": "BLS metros matched to Wikipedia by exact state, then fuzzy metro name",
+    "due": null,
+    "group": "Term project",
+    "sub": "Tests, not submitted"
   }
 ]
