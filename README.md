@@ -19,6 +19,7 @@ term-project/     # run by GitHub Actions, see below
 |---|---|---|---|
 | 1–2 | `week01-02/DSC540_Week01-02_Assignment.ipynb` | Python list basics, Matplotlib line chart (world population), Data Wrangling Workshop Activities 1.01, 1.02, 2.01, 2.02 | Sun of Week 2, 11:59 p.m. CT |
 | 3–4 | `week03-04/DSC540_Week03-04_Assignment.ipynb` | Data Wrangling Workshop Activities 3.01, 4.01, pandas Series arithmetic | Sun of Week 4, 11:59 p.m. CT |
+| Term project | `term-project/DSC540_Milestone2.ipynb` | Milestone 2: cleaning the BLS flat file | On Blackboard |
 
 ## Review site
 
@@ -32,6 +33,7 @@ When a notebook in `term-project/` changes on `main`, GitHub Actions runs it and
 
 ## Data sources
 
+- `MSA_M2025_dl.xlsx` – the full BLS [May 2025 OEWS metro file](https://www.bls.gov/oes/tables.htm), unchanged (term project Milestone 2)
 - `bls_data_scientists_may2025.csv` – data scientist rows (15-2051) from the BLS [May 2025 OEWS metro file](https://www.bls.gov/oes/tables.htm), values unchanged
 - `world-population.xlsm` – Bellevue course files (Weeks 1–2)
 - `pride-and-prejudice-ch01.txt`, `sales_record.csv`, `Boston_housing.csv`, `adult_income_data.csv`, `adult_income_names.txt` – [PacktWorkshops/The-Data-Wrangling-Workshop](https://github.com/PacktWorkshops/The-Data-Wrangling-Workshop)

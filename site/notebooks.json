@@ -26,5 +26,12 @@
     "path": "term-project/metro_name_match.ipynb",
     "covers": "BLS metros matched to Wikipedia by exact state, then fuzzy metro name",
     "due": "before Milestone 1 (test only, not submitted)"
+  },
+  {
+    "id": "milestone-2",
+    "title": "Term Project: Milestone 2",
+    "path": "term-project/DSC540_Milestone2.ipynb",
+    "covers": "Cleaning the BLS flat file: 11 steps, ethics paragraph, 282 metros",
+    "due": "date is on Blackboard"
   }
 ]
