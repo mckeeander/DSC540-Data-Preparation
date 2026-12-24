@@ -126,7 +126,12 @@ textarea.mono{font-family:var(--mono);font-size:16px}
 .side p{color:var(--text);font-weight:700;font-size:15px;margin-top:22px}
 .side p.sub{color:var(--muted);font-weight:400;font-size:14px;margin:10px 10px 2px 22px}
 .side a.nb.in{padding-left:22px}
-.side .link{color:var(--muted);margin-top:18px}
+.side button.refresh{display:grid;width:44px;padding:0;position:absolute;top:12px;right:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.refresh{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.refresh:hover{border-color:var(--accent)}
+.refresh svg{width:20px;height:20px}
+@media(prefers-reduced-motion:no-preference){.refresh.spin svg{animation:spin .6s ease}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* phone header */
 .phonehead{display:none}
@@ -169,7 +174,7 @@ dialog p{margin:0 0 18px}
 @media(max-width:900px){
  .phonehead{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 16px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
  .phonehead a{font:700 19px/44px var(--head);color:var(--text);text-decoration:none;margin-right:auto}
- .phonehead button{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;font-weight:600}
+ .phonehead .changes{min-height:44px;padding:0 12px;border:0;border-radius:8px;font-weight:600}
  .phonehead .changes{background:var(--markbg);color:var(--mark)}
  .cell{scroll-margin-top:76px}
  .deskonly,.mine .deskonly,.bar .deskonly{display:none}

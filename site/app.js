@@ -321,7 +321,7 @@ function drawSide() {
     (p.sub ? `<p class="sub">${esc(p.sub)}</p>` : "") + p.books.map((n) => {
       const on = current?.meta.id === n.id;
       return `<a class="nb${on ? " on" : ""}${p.sub ? " in" : ""}" href="#/nb/${esc(n.id)}"${on ? ` aria-current="page"` : ""}>${esc(n.title)}</a>${on && secs.length ? `<div class="secs">${secButtons()}</div>` : ""}`;
-    }).join("")).join("")).join("") + `<button class="link" type="button" data-open="refresh">Refresh</button>`;
+    }).join("")).join("")).join("") + `<button class="refresh" type="button" data-open="refresh" title="Refresh" aria-label="Refresh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></button>`;
 }
 
 function drawBar() {
@@ -422,17 +422,37 @@ async function exportText() {
 }
 
 /* ------------------------------------------------------------ side sheet: sections on a phone, changes everywhere */
-let cameFrom = null;
+// It slides up from the bottom bar on a phone, and in from the right on a computer.
+let cameFrom = null, closing = null;
+function slide(opening) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const away = { transform: onPhone() ? "translateY(100%)" : "translateX(100%)" }, there = { transform: "none" };
+  const how = { duration: still ? 0 : opening ? 300 : 200, easing: opening ? "cubic-bezier(.2,.8,.2,1)" : "ease-in", fill: opening ? "none" : "forwards" };
+  $("#shade").animate(opening ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], how);
+  return $("#sheet").animate(opening ? [away, there] : [there, away], how);
+}
+function settle() {   // drop any slide still running
+  closing = null;
+  [$("#sheet"), $("#shade")].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+}
 function openSheet(html) {
-  if ($("#sheet").hidden) cameFrom = document.activeElement;
+  const fresh = $("#sheet").hidden || closing;
+  if (fresh) cameFrom = document.activeElement;
+  settle();
   $("#sheet").innerHTML = html;
   $("#sheet").hidden = $("#shade").hidden = false;
   document.body.style.overflow = "hidden";
-  $("#sheet").focus();
+  $("#sheet").focus({ preventScroll: true });
+  if (fresh) slide(true);
 }
 function closeSheet() {
-  if ($("#sheet").hidden) return;
-  $("#sheet").hidden = $("#shade").hidden = true;
+  if ($("#sheet").hidden || closing) return;
+  const mine = closing = slide(false);
+  mine.onfinish = () => {
+    if (closing !== mine) return;   // it was opened again
+    $("#sheet").hidden = $("#shade").hidden = true;
+    settle();
+  };
   document.body.style.overflow = "";
   if (cameFrom?.isConnected) cameFrom.focus({ preventScroll: true });
 }
@@ -504,7 +524,10 @@ async function clearHandled() {
 
 /* ------------------------------------------------------------ refresh */
 // Reload with a fresh ?v= so the browser can't serve a stale copy, staying on the same page.
-const refresh = () => location.replace(location.pathname + "?v=" + Date.now() + location.hash);
+function refresh(btn) {
+  btn.classList.add("spin");
+  setTimeout(() => location.replace(location.pathname + "?v=" + Date.now() + location.hash), 250);
+}
 
 // Browsers may keep app.js and style.css for up to 10 minutes after an update. index.html names them
 // with ?v=N (bump N whenever either changes), so ask for a fresh index.html and compare: if it names
@@ -528,7 +551,7 @@ document.addEventListener("click", (ev) => {
   if (t.id === "shade") return closeSheet();
   const open = b?.dataset.open;
   if (open === "close") return closeSheet();
-  if (open === "refresh") return refresh();
+  if (open === "refresh") return refresh(b);
   if (open === "changes") return showChanges();
   if (open === "page-note") return setState(null, { kind: "note", cell: null, note: newId() });
   if (open === "secs") return openSheet(`<h2>Sections</h2><div class="secs">${secButtons()}</div>`);
