@@ -116,7 +116,7 @@ textarea.mono{font-family:var(--mono);font-size:16px}
 .books{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:2px 14px;align-items:center;padding:14px 18px;color:var(--text);text-decoration:none;background:var(--card)}
 .row+.row{border-top:1px solid var(--line)}
-.row b{display:block;font-size:18px;font-weight:600;color:var(--accent)}
+.row b{display:block;font-size:18px;font-weight:600}
 .row span{display:block;color:var(--muted);font-size:15.5px;line-height:1.45}
 .row i{font-style:normal;color:var(--mark);font-weight:600;font-size:15px}
 .row::after{content:"";width:9px;height:9px;border:solid var(--accent);border-width:2px 2px 0 0;transform:rotate(45deg)}
@@ -125,29 +125,27 @@ textarea.mono{font-family:var(--mono);font-size:16px}
 /* sidebar */
 .side p{color:var(--text);font-weight:700;font-size:15px;margin-top:22px}
 .side p.sub{color:var(--muted);font-weight:400;font-size:14px;margin:10px 10px 2px 22px}
-.side a.nb{color:var(--accent)}
 .side a.nb.in{padding-left:22px}
 .side .link{color:var(--muted);margin-top:18px}
 
 /* phone header */
 .phonehead{display:none}
-.top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+.top{text-align:right}
 
 /* your edits and notes: an orange frame, never part of the document */
 .mine{font:15px/1.45 var(--sans);background:var(--markbg);border:1px dashed var(--markline);border-radius:10px;color:var(--text)}
 .mine .tag{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mark)}
 .mine .tag svg{width:16px;height:16px;flex:none}
 .edited{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 12px}
-.edited .tag{flex:1 1 200px}
+.edited .tag{margin-right:auto}
 .mine button{min-height:38px;padding:0 12px;border:1px solid var(--markline);border-radius:8px;background:var(--bg);font-weight:600;font-size:14.5px}
 .mine button:hover{border-color:var(--mark)}
 .stale{flex-basis:100%;color:var(--mark)}
 .cell.changed{border:1px dashed var(--markline);border-radius:12px;padding:8px}
 .cell.changed.md>.text{padding:8px 10px 4px}
 .cell.changed>.diff{margin-top:8px}
-.note{padding:10px 12px;margin:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.note{padding:10px 12px;margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .note p{margin:0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.note .tag{grid-column:1/-1}
 .code>.note{margin:4px 12px 0}
 .code.changed>.note{margin-inline:0}
 #pageNotes{margin-bottom:16px}

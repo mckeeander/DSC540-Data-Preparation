@@ -4,7 +4,6 @@
    message to paste to Claude, who applies them to the notebook. When the notebook on main matches
    an edit, that edit clears itself. */
 
-const REPO = "mckeeander/DSC540-Data-Preparation";
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const src = (cell) => (Array.isArray(cell.source) ? cell.source.join("") : cell.source || "");
@@ -74,7 +73,7 @@ function renderOutputs(cell, stale) {
     else if (d["text/plain"]) rest.push(`<pre class="out">${esc([].concat(d["text/plain"]).join(""))}</pre>`);
   }
   const some = charts.length > 3 && !cell.open;
-  return `<div class="outs">${stale ? `<p class="muted">Output from before your edit</p>` : ""}${rest.join("")}
+  return `<div class="outs${stale ? " old" : ""}">${rest.join("")}
     ${charts.length ? `<div class="charts">${(some ? charts.slice(0, 2) : charts).join("")}</div>` : ""}
     ${some ? `<button class="more" type="button" data-do="charts">Show ${charts.length - 2} more charts</button>` : ""}</div>`;
 }
@@ -115,17 +114,8 @@ function reconcile(path, entry) {
   return applied;
 }
 
-async function lastCommit(path) {
-  try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/commits?path=${encodeURIComponent(path)}&per_page=1`);
-    if (!r.ok) return null;
-    const [c] = await r.json();
-    return c ? { msg: c.commit.message.split("\n")[0], date: new Date(c.commit.author.date) } : null;
-  } catch { return null; }
-}
-
 /* ------------------------------------------------------------ small pieces */
-const PENCIL = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>`;
+const PENCIL = `<svg role="img" aria-label="Yours" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>`;
 const onPhone = () => innerWidth <= 900;
 const newId = () => Date.now().toString(36);
 
@@ -177,14 +167,14 @@ let secs = [];        // the notebook's ## headings: { id, title }
 
 function cellEl(id) { return document.querySelector(`.cell[data-id="${CSS.escape(id)}"]`); }
 
-const noteCard = (n) => `<div class="mine note" data-note="${esc(n.id)}"><span class="tag">${PENCIL}${n.cellId ? "Your note" : "Your note on the whole notebook"}</span>
+const noteCard = (n) => `<div class="mine note" data-note="${esc(n.id)}"><span class="tag">${PENCIL}</span>
   <p>${esc(n.text)}</p><button type="button" data-do="change-note">Change</button></div>`;
 
 const noteEditor = (text, saved, label) => `<div class="editor">
   <div class="chips">${["Explain this to me", "Make this simpler", "Check this is right"].map((t) => `<button type="button" data-chip="${t}">${t}</button>`).join("")}</div>
   <textarea id="ed" aria-label="${label}" placeholder="A change you want, or a question">${esc(text)}</textarea>
   <div class="keys"><button class="btn go" type="button" data-do="done">Done</button>
-  <button class="btn" type="button" data-do="delete-note">Delete note</button><small>Saves as you type</small></div></div>`;
+  <button class="btn" type="button" data-do="delete-note">Delete note</button></div></div>`;
 
 function notesHtml(cellId) {
   const notes = Store.get(current.meta.path).notes.filter((n) => (n.cellId || null) === cellId);
@@ -210,13 +200,13 @@ function drawCell(cell) {
 
   const shown = code ? `<pre class="src"><code>${highlight(text)}</code></pre>` : `<div class="text">${marked.parse(text)}</div>`;
   const editor = `<div class="editor"><textarea id="ed" class="${code ? "mono" : ""}" aria-label="Edit cell ${cell.n}" spellcheck="${!code}" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(text)}</textarea>
-    <div class="keys"><button class="btn go" type="button" data-do="done">Done</button><small>Saves as you type</small></div>
+    <div class="keys"><button class="btn go" type="button" data-do="done">Done</button></div>
     ${code ? "" : `<div class="live text">${marked.parse(text)}</div>`}</div>`;
   el.innerHTML = `<div class="acts"><div><button type="button" data-do="edit">Edit</button><button type="button" data-do="note">Note</button></div></div>
-    ${edit && !editing ? `<div class="mine edited"><span class="tag">${PENCIL}Your edit, not in the notebook yet</span>
+    ${edit && !editing ? `<div class="mine edited"><span class="tag">${PENCIL}</span>
       <button class="deskonly" type="button" data-do="edit">Edit</button><button class="deskonly" type="button" data-do="note">Note</button>
-      <button type="button" data-do="diff">${cell.diff ? "Hide" : "Show"} what changed</button><button type="button" data-do="revert">Put back original</button>
-      ${edit.stale ? `<span class="stale">This cell changed in the notebook after you edited it.</span>` : ""}</div>${cell.diff ? diff(cell.text, text) : ""}` : ""}
+      <button type="button" data-do="diff">${cell.diff ? "Hide" : "Show"} changes</button><button type="button" data-do="revert">Put back original</button>
+      ${edit.stale ? `<span class="stale">The notebook has changed since this edit.</span>` : ""}</div>${cell.diff ? diff(cell.text, text) : ""}` : ""}
     ${editing ? editor : shown}
     ${code ? renderOutputs(cell, !!edit) : ""}
     ${notesHtml(cell.id)}`;
@@ -291,7 +281,7 @@ async function act(what, cellId, noteId) {
   if (what === "charts") { cell.open = true; return drawCell(cell); }
   if (what === "diff") { cell.diff = !cell.diff; return drawCell(cell); }
   if (what === "revert") {
-    if (!(await sure("Put back the original?", "Your edit to this cell will be thrown away. This can't be undone.", "Put back original", "Keep my edit"))) return;
+    if (!(await sure("Put back the original?", "This can't be undone.", "Put back original", "Keep my edit"))) return;
     const rec = Store.get(path);
     delete rec.edits[cellId];
     Store.set(path, rec);
@@ -361,8 +351,8 @@ function drawHome() {
   leave();
   const row = (n) => {
     const c = Store.count(n.path), k = c.edits + c.notes;
-    const due = n.due === null ? "" : n.due ? `Due ${n.due}` : "Due date not added yet";
-    return `<a class="row" href="#/nb/${esc(n.id)}"><div><b>${esc(n.title)}</b><span>${esc(n.covers)}</span>${due ? `<span>${esc(due)}</span>` : ""}</div><i>${k ? plural(k, "change") : ""}</i></a>`;
+    const due = n.due ? `Due ${n.due}` : "";
+    return `<a class="row" href="#/nb/${esc(n.id)}"><div><b>${esc(n.title)}</b>${n.covers ? `<span>${esc(n.covers)}</span>` : ""}${due ? `<span>${esc(due)}</span>` : ""}</div><i>${k ? plural(k, "change") : ""}</i></a>`;
   };
   render(`<div class="homepage"><h1>Data Preparation</h1>${groups().map((g) => `<h2>${esc(g.name)}</h2>` + g.parts.map((p) =>
     `${p.sub ? `<h3>${esc(p.sub)}</h3>` : ""}<div class="books">${p.books.map(row).join("")}</div>`).join("")).join("")}</div>`);
@@ -373,7 +363,7 @@ async function drawNotebook(id) {
   const meta = notebooks.find((n) => n.id === id);
   leave();
   if (!meta) { drawSide(); drawBar(); return render(`<p>No notebook called ${esc(id)}. <a href="#/">Back to notebooks</a></p>`); }
-  render(`<p class="muted">Loading notebook…</p>`);
+  render(`<p class="muted">Loading…</p>`);
   let entry;
   try { entry = await loadNotebook(meta.path); }
   catch (err) { drawSide(); drawBar(); return render(`<p class="warn">${esc(err.message)}</p>`); }
@@ -385,13 +375,10 @@ async function drawNotebook(id) {
     const m = c.text.match(/^##\s+(.+)$/m);
     return m ? [{ id: c.id, title: m[1].trim() }] : [];
   });
-  render(`<div class="top"><span id="saved">${esc(meta.title)}</span><button class="link" type="button" data-open="page-note">Note on whole notebook</button></div>
+  render(`<div class="top"><button class="link" type="button" data-open="page-note">Note on whole notebook</button></div>
     <div id="pageNotes"></div>${entry.cells.map((c) => `<section class="cell" data-id="${esc(c.id)}"></section>`).join("")}`);
   entry.cells.forEach(drawCell);
   drawPageNotes(); drawSide(); drawBar();
-  lastCommit(meta.path).then((c) => {
-    if (c && current?.meta === meta) $("#saved").textContent = `Last saved ${c.date.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`;
-  });
 }
 
 const firstLine = (t) => { const l = (t.split("\n").find((x) => x.trim()) || "").trim(); return l.length > 70 ? l.slice(0, 67) + "…" : l; };
@@ -462,7 +449,7 @@ async function showChanges() {
   const message = await exportText();   // also loads the notebooks, for the cell numbers
   const list = allChanges(), notes = Store.total().notes;
   if (!list.length) { closeSheet(); return; }
-  openSheet(`<h2>${plural(list.length, "change")}</h2><span class="muted">Copy them all as one message for Claude. They clear themselves once Claude has handled them.</span>
+  openSheet(`<h2>${plural(list.length, "change")}</h2>
     <div class="list">${list.map((x, i) => `<button class="item" type="button" data-item="${i}"><b>${x.kind} · ${esc(x.meta.title)}, ${x.cell ? (x.n ? `cell ${x.n}` : "a cell that's gone") : "whole notebook"}</b><span>${esc(firstLine(x.text))}</span></button>`).join("")}</div>
     <div class="keys"><button class="btn go" type="button" id="copy">Copy for Claude</button><button class="btn" type="button" data-open="close">Close</button></div>
     <div class="keys">${notes ? `<button class="link" type="button" id="clearNotes">Clear notes</button>` : ""}<button class="link" type="button" id="clearAll">Clear everything</button></div>`);
