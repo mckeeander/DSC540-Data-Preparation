@@ -196,7 +196,7 @@ function drawCell(cell) {
   const busy = mode?.cell === cell.id;
   const editing = busy && mode.kind === "edit";
   const hasNotes = rec.notes.some((n) => n.cellId === cell.id);
-  el.className = ["cell", code ? "code" : "md", sel === cell.id && "sel", busy && "busy", edit && !editing && "changed", (hasNotes || busy) && "has"].filter(Boolean).join(" ");
+  el.className = ["cell", code ? "code" : "md", !code && /^>\s*\*\*DRAFT/.test(text) && "draft", sel === cell.id && "sel", busy && "busy", edit && !editing && "changed", (hasNotes || busy) && "has"].filter(Boolean).join(" ");
 
   const shown = code ? `<pre class="src"><code>${highlight(text)}</code></pre>` : `<div class="text">${marked.parse(text)}</div>`;
   const editor = `<div class="editor"><textarea id="ed" class="${code ? "mono" : ""}" aria-label="Edit cell ${cell.n}" spellcheck="${!code}" autocapitalize="off" autocorrect="off" autocomplete="off">${esc(text)}</textarea>

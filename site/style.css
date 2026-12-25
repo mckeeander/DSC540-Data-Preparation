@@ -67,6 +67,9 @@ pre{margin:0;overflow-x:auto}pre code{font:inherit}
 .text blockquote{margin:.6em 0;padding:10px 16px;background:var(--card);border-radius:8px}
 .text blockquote p{margin:0}
 .text blockquote p+p{margin-top:.7em}
+/* a draft for you to edit: red until the word DRAFT is gone */
+.draft .text blockquote{background:#fdeaea;box-shadow:inset 4px 0 0 #c62828}
+.draft .text blockquote strong:first-child{color:#a11b1b}
 .text table{display:block;overflow-x:auto;border-collapse:collapse}
 .text th,.text td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left}
 
