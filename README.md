@@ -26,7 +26,7 @@ term-project/     # run by GitHub Actions, see below
 | 11 | `week11/DSC540_Week11_Assignment.ipynb` | Not started | 3/7/27 |
 | Term project | `term-project/DSC540_Milestone1.ipynb` | Milestone 1: identifying datasets | 1/17/27 |
 | Term project | `term-project/DSC540_Milestone2.ipynb` | Milestone 2: cleaning the BLS flat file | 1/31/27 |
-| Term project | `term-project/DSC540_Milestone3.ipynb` | Not started | 2/14/27 |
+| Term project | `term-project/DSC540_Milestone3.ipynb` | Milestone 3: cleaning Wikipedia's metro tables | 2/14/27 |
 | Term project | `term-project/DSC540_Milestone4.ipynb` | Not started | 2/28/27 |
 | Term project | `term-project/DSC540_Milestone5.ipynb` | Not started | 3/7/27 |
 
