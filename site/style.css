@@ -38,6 +38,8 @@ main{width:100%;max-width:960px;margin:0 auto;padding:30px 36px 150px}
 .sel>.acts,.acts:focus-within{opacity:1;pointer-events:auto}
 @media(hover:hover){.cell:hover>.acts{opacity:1;pointer-events:auto}}
 .cell.busy>.acts{display:none}
+/* while you type, the text box has the only blue border */
+.cell.sel.busy{box-shadow:none}
 pre{margin:0;overflow-x:auto}pre code{font:inherit}
 .src{padding:15px 18px;font:14.5px/1.6 var(--mono)}
 .outs{border-top:1px solid var(--line);padding:11px 18px 14px}
@@ -71,6 +73,7 @@ pre{margin:0;overflow-x:auto}pre code{font:inherit}
 .diff div{padding:0 14px 0 28px;text-indent:-14px}.diff .a{background:var(--add)}.diff .d{background:var(--del)}
 .editor{padding:10px 0}
 textarea{display:block;width:100%;min-height:88px;resize:vertical;padding:12px 14px;font-size:16px;line-height:1.5;background:var(--bg);border:1px solid var(--accent);border-radius:8px}
+textarea:focus-visible{outline-offset:-2px}
 textarea.mono{font-family:var(--mono);font-size:16px}
 .keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .keys small{color:var(--muted);font-size:14px}
