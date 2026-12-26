@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 venv/
 .env
+# made by the Weeks 5 & 6 notebook each time it runs
+*.sqlite
